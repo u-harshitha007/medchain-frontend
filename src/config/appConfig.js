@@ -1,20 +1,14 @@
-// Application Configuration
-// Central config for the blockchain healthcare app
+import { mockWallet } from '../mocks/mockWallet';
 
-const APP_ID = "MOCK_1002";
+const APP_ID = "MOCK";
+const walletConnector = mockWallet;
 
 const appConfig = {
     APP_ID,
+    walletConnector,
     APP_NAME: "MedChain",
-    APP_TAGLINE: "Decentralized Healthcare Records on Blockchain",
     VERSION: "1.0.0",
-    NETWORK: "Ethereum Mainnet (Mock)",
-    CHAIN_ID: "0x1",
-    // Set to true when integrating real blockchain
-    USE_REAL_BLOCKCHAIN: false,
-    USE_REAL_WALLET: false,
-    USE_REAL_ENCRYPTION: false,
 };
 
 export default appConfig;
-export { APP_ID };
+export { APP_ID, walletConnector };

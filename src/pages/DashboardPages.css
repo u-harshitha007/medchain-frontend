@@ -14,7 +14,7 @@
 
 .page-desc {
     font-size: 14px;
-    color: var(--text-secondary);
+    color: var(--la-text-secondary);
 }
 
 /* ===== STAT CARDS ===== */
@@ -30,10 +30,10 @@
     align-items: center;
     gap: 16px;
     padding: 22px 20px;
-    background: var(--bg-card);
-    border: 1px solid var(--bg-glass-border);
-    border-radius: var(--radius-md);
-    transition: all 0.25s ease;
+    background: var(--la-surface);
+    border: 1px solid var(--la-border);
+    border-radius: var(--la-radius-lg);
+    transition: var(--la-transition-slow);
 }
 
 .stat-card:hover {
@@ -56,7 +56,7 @@
     font-size: 28px;
     font-weight: 700;
     letter-spacing: -0.03em;
-    color: var(--stat-color, var(--accent-secondary));
+    color: var(--stat-color, hsl(var(--la-accent-indigo)));
 }
 
 .stat-label {
@@ -74,9 +74,9 @@
 }
 
 .overview-card {
-    background: var(--bg-card);
-    border: 1px solid var(--bg-glass-border);
-    border-radius: var(--radius-md);
+    background: var(--la-surface);
+    border: 1px solid var(--la-border);
+    border-radius: var(--la-radius-lg);
     padding: 24px;
 }
 
@@ -94,7 +94,7 @@
     align-items: center;
     gap: 8px;
     padding: 32px 16px;
-    color: var(--text-muted);
+    color: var(--la-text-muted);
     font-size: 13px;
     text-align: center;
 }
@@ -227,9 +227,9 @@
 
 /* ===== RECORDS TABLE ===== */
 .records-table-wrapper {
-    background: var(--bg-card);
-    border: 1px solid var(--bg-glass-border);
-    border-radius: var(--radius-md);
+    background: var(--la-surface);
+    border: 1px solid var(--la-border);
+    border-radius: var(--la-radius-lg);
     overflow: hidden;
 }
 
@@ -302,8 +302,8 @@
 }
 
 .status-badge.encrypted {
-    background: rgba(16, 185, 129, 0.1);
-    color: var(--success);
+    background: hsla(var(--la-accent-cyan), 0.1);
+    color: hsl(var(--la-accent-cyan));
 }
 
 .status-badge.pending {
@@ -420,10 +420,10 @@
 }
 
 .upload-btn.ready {
-    background: var(--accent-gradient);
+    background: var(--la-gradient-primary);
     color: #fff;
     border-color: transparent;
-    box-shadow: 0 4px 20px rgba(99, 102, 241, 0.3);
+    box-shadow: 0 4px 20px hsla(var(--la-accent-indigo), 0.3);
 }
 
 .upload-btn.ready:hover {
@@ -503,7 +503,7 @@
 .result-header h3 {
     font-size: 16px;
     font-weight: 600;
-    color: var(--success);
+    color: hsl(var(--la-accent-cyan));
 }
 
 .result-check {

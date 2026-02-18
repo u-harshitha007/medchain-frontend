@@ -2,18 +2,18 @@
 .dashboard-layout {
     display: flex;
     height: 100vh;
-    background: var(--bg-primary);
+    background: var(--la-bg);
 }
 
 /* ===== SIDEBAR ===== */
 .sidebar {
-    width: var(--sidebar-width);
-    min-width: var(--sidebar-width);
+    width: var(--sidebar-width, 260px);
+    min-width: var(--sidebar-width, 260px);
     height: 100vh;
     display: flex;
     flex-direction: column;
-    background: var(--bg-secondary);
-    border-right: 1px solid rgba(255, 255, 255, 0.06);
+    background: var(--la-surface);
+    border-right: 1px solid var(--la-border);
     padding: 24px 16px;
 }
 
@@ -49,21 +49,21 @@
     align-items: center;
     gap: 12px;
     padding: 11px 14px;
-    border-radius: var(--radius-sm);
-    color: var(--text-secondary);
+    border-radius: var(--la-radius-lg);
+    color: var(--la-text-secondary);
     font-size: 14px;
     font-weight: 500;
-    transition: all 0.2s ease;
+    transition: var(--la-transition-fast);
 }
 
 .nav-item:hover {
     background: rgba(255, 255, 255, 0.05);
-    color: var(--text-primary);
+    color: var(--la-text-primary);
 }
 
 .nav-item.active {
-    background: rgba(99, 102, 241, 0.12);
-    color: var(--accent-secondary);
+    background: hsla(var(--la-accent-indigo), 0.12);
+    color: hsl(var(--la-accent-indigo));
 }
 
 .nav-icon {
@@ -96,7 +96,7 @@
     width: 34px;
     height: 34px;
     border-radius: 8px;
-    background: var(--accent-gradient);
+    background: var(--la-gradient-primary);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -121,8 +121,8 @@
 
 .user-addr {
     font-size: 11px;
-    color: var(--text-muted);
-    font-family: 'Courier New', monospace;
+    color: var(--la-text-muted);
+    font-family: 'JetBrains Mono', 'Courier New', monospace;
 }
 
 .logout-btn {
@@ -170,7 +170,7 @@
 }
 
 .header-greeting span {
-    color: var(--accent-secondary);
+    color: hsl(var(--la-accent-indigo));
     text-transform: capitalize;
 }
 

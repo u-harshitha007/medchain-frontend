@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import { Loader2, Wallet, CheckCircle2, AlertCircle } from 'lucide-react';
 import { mockWallet } from '../../../mocks/mockWallet';
 
-const WalletButton = () => {
+const WalletButton = ({ onLogin }) => {
     const [status, setStatus] = useState('idle'); // idle, connecting, connected, error
     const [address, setAddress] = useState('');
     const [errorMsg, setErrorMsg] = useState('');
@@ -21,6 +21,15 @@ const WalletButton = () => {
             if (walletData && walletData.address) {
                 setAddress(walletData.address);
                 setStatus('connected');
+
+                // Propagate login event
+                if (onLogin) {
+                    onLogin({
+                        address: walletData.address,
+                        role: 'Patient', // Default role for mock
+                        ...walletData
+                    });
+                }
             } else {
                 throw new Error("Invalid wallet data");
             }
@@ -47,8 +56,8 @@ const WalletButton = () => {
                     relative z-10
                     flex items-center justify-center gap-3
                     px-8 py-4
-                    min-w-[200px]
-                    rounded-lg
+                    min-w-[220px]
+                    rounded-[var(--la-radius-lg)]
                     font-mono font-bold tracking-widest text-sm
                     uppercase
                     transition-all duration-300
@@ -59,7 +68,7 @@ const WalletButton = () => {
                         ? 'bg-red-900/20 border-red-500/50 text-red-100 shadow-red-500/20'
                         : status === 'connected'
                             ? 'bg-emerald-900/20 border-emerald-500/50 text-emerald-100 shadow-emerald-500/20'
-                            : 'bg-indigo-900/20 border-indigo-400/30 text-indigo-100 hover:border-indigo-400/80 hover:bg-indigo-900/40 hover:shadow-indigo-500/30'
+                            : 'bg-[var(--la-surface-raw)]/30 border-[var(--la-border)] text-white hover:border-[hsl(var(--la-accent-indigo))]/50 hover:bg-[var(--la-surface)]/50 hover:shadow-[0_0_20px_hsla(var(--la-accent-indigo),0.2)]'
                     }
                 `}
             >
@@ -103,8 +112,8 @@ const WalletButton = () => {
 
             {/* Premium Glow Underlay */}
             <div className={`
-                absolute -inset-1 rounded-lg blur opacity-40 transition-opacity duration-500 group-hover:opacity-75
-                ${status === 'connected' ? 'bg-emerald-500' : 'bg-indigo-500'}
+                absolute -inset-1 rounded-[var(--la-radius-lg)] blur opacity-40 transition-opacity duration-500 group-hover:opacity-75
+                ${status === 'connected' ? 'bg-emerald-500' : 'bg-[hsl(var(--la-accent-indigo))]'}
             `} />
         </div>
     );
